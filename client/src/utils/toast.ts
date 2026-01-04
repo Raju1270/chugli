@@ -23,24 +23,24 @@ export const toastConfig = {
   },
 }
 
-// Custom toast functions with consistent styling
-export const showSuccess = (message) => {
+// CUSTOM TOAST FUNCTIONS WITH CONSISTENT STYLING.
+export const showSuccess = (message: string): void => {
   toast.success(message, toastConfig)
 }
 
-export const showError = (message) => {
+export const showError = (message: string): void => {
   toast.error(message, toastConfig)
 }
 
-export const showLoading = (message) => {
+export const showLoading = (message: string): string => {
   return toast.loading(message, toastConfig)
 }
 
-export const dismissToast = (toastId) => {
+export const dismissToast = (toastId: string): void => {
   toast.dismiss(toastId)
 }
 
-export const dismissAllToasts = () => {
+export const dismissAllToasts = (): void => {
   toast.dismiss()
 }
 

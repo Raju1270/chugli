@@ -4,24 +4,21 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarTrigger,
+  SidebarMenuItem
 } from '@/components/ui/sidebar'
 import { useAuthStore } from '@/store/AuthStore'
 import { getInitials } from '@/utils/utils'
-import { Home, Inbox, LogOut, Mail, Settings, User } from 'lucide-react'
+import { Home, Inbox, LogOut, Settings, User } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  DropdownMenuTrigger
 } from '../ui/dropdown-menu'
 
 const items = [
@@ -57,7 +54,6 @@ export default function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <Link to={item.url}>
                       <item.icon />
-                      <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -73,10 +69,10 @@ export default function AppSidebar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
-                  size='lg'
-                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground rounded-full '
+                  size='sm'
+                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground '
                 >
-                  <Avatar className='h-8 w-8'>
+                  <Avatar className='h-4 w-4 rounded-full'>
                     <AvatarImage
                       src={user?.profilePhoto ? user.profilePhoto : 'https://github.com/shadcn.png'}
                       alt={user?.userName || 'User'}
